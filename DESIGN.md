@@ -1,60 +1,163 @@
-# APRA Store Design System
+# APRA Store Design Spec, version 3
 
-Status: adopted 2026-12-23, replacing "Doodh Pop". Every page of the APRA store follows these rules.
+Status: adopted 2026-12-24 at Khyati's request. Every page of the store follows these rules.
 
 ## 1. Direction
-A clean, professional food shop in the APRA brand kit colours. The page is white and quiet; the colour comes from the products and from APRA's own Canva ads.
-- **Product first.** Real packs, large, on food backgrounds or on the colours of their ad.
-- **One tap to buy.** Every card has its size, price and a full-width button.
-- **Speak like a shopkeeper.** Short copy, with Hindi where it helps. Headlines come from the Canva ads.
+**Aesthetic family:** editorial poster. Quiet white pages with large type, interrupted by flat, bold product posters.
+
+**Reference era:** hand-painted Indian shop signs and mid-century printed food tins: one flat colour, one big Hindi word, one real pack. APRA's own Canva ads already speak this language, so they are the source, not another brand's site.
+
+**The rule that holds it together:** the page is quiet, the posters are loud. Interface parts never borrow poster colours, and posters never contain interface colours other than their one button.
 
 ## 2. Colour
-| Role | Token | Hex |
-|---|---|---|
-| APRA red, brand kit (strip, buttons, footer, selected state) | `--red` | `#E31E24` |
-| APRA white, brand kit (text on red) | `--on-red` | `#FEFEFE` |
-| Red, pressed | `--red-dark` | `#B9141A` |
-| Background / quiet band | `--bg` / `--surface` | `#FFFFFF` / `#F7F5F2` |
-| Text / muted / border | `--fg` / `--muted` / `--border` | `#211A18` / `#665C57` / `#E4DFD8` |
-| Vedanti Natural tag, WhatsApp, cash on delivery | `--leaf` | `#1B7F46` |
 
-Each product group also has the wall, table, word and text colours of its Canva ad, in `ART` in `index.html`. They are used only on slides, round category buttons and product pictures.
-Light only: Khyati asked for a light background on 2026-11-18. Do not add a dark theme.
+### Tokens
+```css
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --surface: #F7F5F2;
+  --border: #E4DFD8;         /* decorative lines only */
+  --border-strong: #857A73;  /* inputs, selects, size buttons */
+  --text: #211A18;
+  --text-muted: #665C57;
+  --accent: #E31E24;         /* APRA Red, brand kit: fills only */
+  --accent-press: #B9141A;
+  --accent-text: #C4161C;    /* red words and icons */
+  --on-accent: #FEFEFE;      /* APRA White, brand kit */
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17110F;
+  --surface: #241B18;
+  --border: #3D322D;
+  --border-strong: #85766D;
+  --text: #F6EFE7;
+  --text-muted: #B9ABA1;
+  --accent: #E31E24;
+  --accent-press: #B9141A;
+  --accent-text: #FF7A74;
+  --on-accent: #FEFEFE;
+}
+```
+**Dark is defined but switched off.** Khyati asked on 2026-11-18 for a light store on every device. Do not add `prefers-color-scheme` or a theme switch unless Khyati asks. The dark tokens are there so the choice stays open.
+
+### Contrast, measured
+WCAG AA needs 4.5:1 for text, 3:1 for large text and for the edges of controls.
+
+| Pair | Needs | Light, on bg / surface | Dark, on bg / surface |
+|---|---|---|---|
+| `--text` | 4.5 | 17.13 / 15.75 | 16.39 / 14.79 |
+| `--text-muted` | 4.5 | 6.49 / 5.97 | 8.37 / 7.55 |
+| `--accent-text` | 4.5 | 6.04 / 5.55 | 7.38 / 6.66 |
+| `--border-strong` | 3 | 4.18 / 3.84 | 4.28 / 3.86 |
+| `--accent` as a shape | 3 | 4.69 / 4.31 | 3.99 / 3.60 |
+| `--on-accent` on `--accent` | 4.5 | 4.65 | 4.65 |
+| `--on-accent` on `--accent-press` | 4.5 | 6.55 | 6.55 |
+
+- `--accent` on `--surface` is 4.31, below the limit for small text. Red words always use `--accent-text`.
+- `--border` is about 1.3:1 on purpose. It may separate things, but never be the only sign that something is a control.
+
+### Accent usage caps
+- Red covers at most **10% of any screen**, not counting packs and posters.
+- **One filled red button per product card, and one per other section.** Every other button is outlined.
+- Red is allowed on: the main buy button, the cart count, the selected state, form errors (always with words).
+- Red is not allowed on: full-width bands, the footer, headings, icons used as decoration, borders at rest.
+- No second accent. Green appears only on WhatsApp buttons (`--whatsapp`, `#1B7F46`, white text 5.04:1) and on real packs.
+
+### Poster colours
+Wall, table, word and text colours come from each Canva ad and live in `ART` in `index.html`. Use them only on slides, round category buttons and product pictures. At most **one full-width poster per screen height**.
 
 ## 3. Type
-- Headings: Radley (the font of the Canva ads), regular weight.
-- Everything else: Nunito Sans. Hindi: Noto Sans Devanagari, bold for the big ad words.
-- Prices are bold Nunito Sans, never grey, never under 15px.
 
-## 4. Shape and motion
-- Radius 8px on buttons and fields, 12px on cards. Only category buttons and icon buttons are round.
-- 1px borders, no shadows on cards. Packs have a soft shadow so they stand on their background.
-- Motion 150 to 250 ms, and none when `prefers-reduced-motion` is set. Slides move only when the shopper moves them.
+| Role | Font | Use |
+|---|---|---|
+| Heading | Radley 400 | Page and section headings, poster lines. Never bold, never all capitals. |
+| Body and prices | Nunito Sans 400, 600, 700, 800 | Text, buttons, prices, product names. |
+| Hindi | Noto Sans Devanagari 500, 700 | Product names in Hindi, poster words at 700. |
+| Mono | Courier Prime 400 | FSSAI number, order number, batch or test details. |
 
-## 5. Components
-- **Header:** red strip, search, logo in the centre, cart, then the category menu.
-- **Slides:** one ad each: line, product, button, big Hindi word behind the pack.
-- **Category buttons:** the round Canva designs with a gold ring (`images/cat`). Tap to show that group, tap again for everything.
-- **Product card:** one card per product with a size menu. The button turns into a − 2 + stepper. A product without a price shows "Price on WhatsApp".
-- **Vedanti Natural** products carry a green tag. There is no separate brands section (removed at Khyati's request on 2026-12-23).
+- **Prices are never set in mono.** ₹300 must read as three hundred at a glance, so prices use Nunito Sans with `font-variant-numeric: tabular-nums`, weight 700 or more.
+- Courier Prime was chosen because its zero has no slash or dot, and it looks like the date stamp on a pack.
+- Radley's own numerals sit at uneven heights. Set large figures in Nunito Sans 800.
 
-## 6. Imagery
-- The pack is always APRA's real pack shot, cut out. Its label is never redrawn or generated.
-- Backgrounds behind packs are generated in Canva (Khyati asked for this on 2026-12-23) and show only food. Each product has two: an ingredient close-up (`images/bg`) and the colours of its Canva ad with the big Hindi word (`images/word`). Packs are in `images/packs`, cut out of the Canva product file.
-- The background changes on hover on a computer, with the round button on a card, and with a tap on the picture on a product page.
-- Lifestyle photos go full-bleed inside rounded frames.
-- Never stretch, filter or tint product photos.
+```css
+:root {
+  --font-heading: Radley, "Noto Sans Devanagari", Georgia, serif;
+  --font-body: "Nunito Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-hindi: "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "Courier Prime", "Courier New", monospace;
+}
+```
 
-## 7. This site will NEVER
-- Use generic floating blob illustrations, abstract 3D shapes, or generated people, packs or labels.
-- Use purple or blue-to-purple gradients, or any gradient on text.
-- Add drop shadows nobody asked for, or glassmorphism.
-- Copy Amul's polka-dot border, mascot style or any other brand's look.
-- Show app-download pop-ups, countdown timers or fake "only 2 left" pressure.
-- Put prices in grey or under 15px, or hide the Add button behind a hover.
-- Use emoji as section icons, or stock photos of people who aren't APRA's.
-- Use lorem ipsum or invented claims. Every fact comes from APRA.
+### Scale: 16px base, ratio 1.25
+| Token | Size | Line height | Use |
+|---|---|---|---|
+| `--step-small` | 0.9rem (14.4px, the one size off the ratio) | 1.45 | Labels, notes. Nothing goes smaller. |
+| `--step-0` | 1rem | 1.6 | Body, buttons |
+| `--step-1` | 1.25rem | 1.4 | Card price, lead text |
+| `--step-2` | 1.563rem | 1.25 | Small headings |
+| `--step-3` | 1.953rem | 1.2 | Section headings on phones |
+| `--step-4` | 2.441rem | 1.15 | Section headings on computers |
+| `--step-5` | 3.052rem | 1.08 | Page titles |
+| `--step-6` | 3.815rem | 1.05 | Poster lines on computers |
 
-## 8. References
-- twobrothersindiashop.com and farmdidi.com, sent by Khyati: size on the card, full-width button, background that changes. Take the ease of use, never their photos, words or marks.
-- APRA's Canva: "Apra Instagram Ads" and the product file.
+On phones each heading drops one step. Hindi at heading sizes needs a line height of at least 1.3, or the vowel signs are cut. Text lines stop at 65 characters.
+
+## 4. Spacing
+Base unit 8px, with 4px for joining an icon to its word.
+
+```css
+:root {
+  --space-1: 4px;  --space-2: 8px;  --space-3: 16px; --space-4: 24px;
+  --space-5: 40px; --space-6: 64px; --space-7: 104px;
+  --radius-control: 8px; --radius-card: 12px;
+}
+```
+- Inside a group: 8 or 16. Between groups: 24 or 40. Between sections: 64 on phones, 104 on computers.
+- The space above a heading is at least twice the space below it.
+- Vary section height. Three sections in a row must not share the same height and layout.
+- Page width 1280px, side margins 14px on phones and 20px above that. Posters run edge to edge.
+- Every tap target is at least 44px.
+
+## 5. Borders or whitespace
+Ask in this order and stop at the first yes.
+
+1. **Can someone type in it or choose with it?** Use `--border-strong`, 1.5px.
+2. **Is it one of several things to compare side by side?** Use a card with a 1px `--border`.
+3. **Is it a list of rows?** Use 1px lines between rows, none around the outside.
+4. **Anything else?** Whitespace only.
+
+- Never a border and a surface colour on the same box.
+- Never a card inside a card.
+- No shadows on interface parts. Only a pack may cast one, because it stands on something.
+
+## 6. Components
+| Component | Rule |
+|---|---|
+| Main button | Red fill, 48px high, 8px corners. Says what happens: "Add to cart", not "Buy". |
+| Second button | `--border-strong` outline, no fill. |
+| Product card | Picture, name and price on one row, Hindi name, size, button. No icons, stars or badges apart from the Vedanti Natural or "Coming soon" tag. |
+| Size control | Menu on cards, buttons on the product page. Selected is red outline plus `--accent-text`. |
+| Category belt | One sliding row of round posters. It pauses under a mouse, a finger or keyboard focus, and stays still for people who turned motion off. |
+| Poster | One line, one product with its size and price, one Hindi word, one Add to cart button. |
+| Proof block | One fact, its source, and a document or photo when there is one. Mono for numbers copied from a document. |
+| Inputs | 48px, label above, error in words under the field. |
+| Footer | `--surface` with normal text and one 1px line. |
+
+Focus is always visible: 3px outline in `--text`, 2px away from the control.
+
+## 7. Motion
+150 to 250ms, ease-out, for hover, background change and cart count. Only the category belt moves by itself. Nothing moves under `prefers-reduced-motion`.
+
+## 8. Never
+- A claim, number, review or photo of a person that APRA has not supplied.
+- Generated packs, labels or people. Generated backgrounds show food only.
+- A row of round icons saying "natural", "pure" or "fresh".
+- Gradients on the interface, glass effects, floating shapes.
+- Countdown timers or "only 2 left".
+- Another brand's photos, words or marks.
+
+## 9. Home page order
+Posters, category belt, all products, proof, before you order, Instagram. "Most ordered" and "how bilona ghee is made" join once APRA supplies real best sellers and the real method. Morning-to-dinner shelves were tried and removed at Khyati's request on 2026-12-24. Khyati's strategy document has the reasons.
