@@ -3,7 +3,8 @@
 Files
 - `index.html`: the whole store (home, search, product pages, cart, cash-on-delivery checkout).
 - `products.js` / `products.json`: all 32 products copied from apraworld.com (titles, prices, descriptions, categories).
-- `images/`: 148 product and brand photos, converted to fast-loading WebP.
+- `catalogue.js`: how those products are grouped into cards with sizes, plus products that have no price yet.
+- `images/`: product photos, cut-out packs, backgrounds and category buttons, as fast-loading WebP.
 - `google-sheet-orders.gs`: script that emails every order to apradairy@gmail.com and saves it in a Google Sheet.
 
 ## Go live (about 20 minutes, free)
@@ -19,6 +20,10 @@ Delivery is free and there is no PIN-code restriction: every product can be orde
 - Change the WhatsApp number or phone in `CONFIG` at the top of the script in `index.html`.
 
 ## Updating products
-New products need a cut-out pack photo at `images/packs/<handle>.webp` (560 × 560, transparent). Which backgrounds a product gets is set in `SCENES`, and brands and Instagram links in `BRANDS`, near the top of the script in `index.html`.
+- **Price or description:** edit `products.js`.
+- **Name, sizes, order on the page, photo:** edit `catalogue.js`. Each product is one card and lists its sizes.
+- **A product marked "Price on WhatsApp":** add it to `products.js` with its price, using the same handle, and delete `ask:true` in `catalogue.js`.
+- **New pack photo:** save a 760 × 760 transparent picture as `images/packs/<name>.webp` and put the name in `catalogue.js`.
+- **Slides, category buttons and colours:** `SLIDES`, `CATS` and `ART` near the top of the script in `index.html`.
 
-Edit `products.js` (price, title, description) and re-upload the folder.
+Then re-upload the folder, or merge to `main` on GitHub.
