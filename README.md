@@ -19,4 +19,6 @@ Delivery is free and there is no PIN-code restriction: every product can be orde
 - Change the WhatsApp number or phone in `CONFIG` at the top of the script in `index.html`.
 
 ## Updating products
+New products need a cut-out pack photo at `images/packs/<handle>.webp` (560 × 560, transparent). Which backgrounds a product gets is set in `SCENES`, and brands and Instagram links in `BRANDS`, near the top of the script in `index.html`.
+
 Edit `products.js` (price, title, description) and re-upload the folder.
