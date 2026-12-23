@@ -140,7 +140,6 @@ Ask in this order and stop at the first yes.
 | Second button | `--border-strong` outline, no fill. |
 | Product card | Picture, name and price on one row, Hindi name, size, button. No icons, stars or badges apart from the Vedanti Natural or "Coming soon" tag. |
 | Size control | Menu on cards, buttons on the product page. Selected is red outline plus `--accent-text`. |
-| Day shelf | Real packs standing on a board in the wall colour of one ad, with a price label under each and an outlined button. Shelves are listed in `DAY` in `index.html`. |
 | Category belt | One sliding row of round posters. It pauses under a mouse, a finger or keyboard focus, and stays still for people who turned motion off. |
 | Poster | One line, one product with its size and price, one Hindi word, one Add to cart button. |
 | Proof block | One fact, its source, and a document or photo when there is one. Mono for numbers copied from a document. |
@@ -161,4 +160,4 @@ Focus is always visible: 3px outline in `--text`, 2px away from the control.
 - Another brand's photos, words or marks.
 
 ## 9. Home page order
-Posters, category belt, a day of eating, all products, proof, before you order, Instagram. "Most ordered" and "how bilona ghee is made" join once APRA supplies real best sellers and the real method. Khyati's strategy document has the reasons.
+Posters, category belt, all products, proof, before you order, Instagram. "Most ordered" and "how bilona ghee is made" join once APRA supplies real best sellers and the real method. Morning-to-dinner shelves were tried and removed at Khyati's request on 2026-12-24. Khyati's strategy document has the reasons.

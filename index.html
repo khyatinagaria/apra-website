@@ -182,28 +182,6 @@ select.sort,.size{height:44px;border-radius:var(--radius-control);border:1.5px s
 .noresults{grid-column:1/-1;padding:40px 16px;text-align:center;color:var(--text-muted);background:var(--surface);border-radius:var(--radius-card)}
 @media (max-width:540px){.card .bd{padding:10px 10px 12px;gap:8px}.card .tt{flex-direction:column;gap:2px}.card h3{font-size:.98rem}.card .hi{margin-top:-4px}.badge{font-size:.76rem;padding:3px 9px}.addbtn{font-size:.92rem}}
 
-/* day of eating: real packs standing on a coloured board, with price labels under it */
-.shelf{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--space-5);align-items:end;margin-top:var(--space-5)}
-.shelf .when{align-self:center}
-.shelf h3{font-size:var(--step-3);line-height:1.2}
-.shelf .when p{margin:4px 0 0;color:var(--text-muted)}
-.board{display:flex;overflow-x:auto;scrollbar-width:none}
-.board::-webkit-scrollbar{display:none}
-.item{flex:1 0 0;min-width:168px;display:flex;flex-direction:column}
-.item a:not(.addbtn){text-decoration:none;display:block}
-.item img{display:block;height:200px;width:100%;object-fit:contain;object-position:bottom;margin-bottom:-5px;position:relative;filter:drop-shadow(0 5px 4px rgba(33,26,24,.28))}
-.item .edge{display:block;height:14px;background:var(--board)}
-.item .n{display:block;font-weight:700;line-height:1.3;padding:14px 16px 0 0}
-.item a:hover .n{color:var(--accent-text)}
-.item .p{display:flex;gap:10px;align-items:baseline;color:var(--text-muted);padding:2px 16px 12px 0;margin-bottom:auto}
-.item .p b{color:var(--text)}
-.item .add{padding-right:16px}
-.item .addbtn{height:44px;background:var(--bg);color:var(--text);border:1.5px solid var(--border-strong);font-size:.95rem}
-.item .addbtn:hover{border-color:var(--text)}
-.item .addbtn.ask{white-space:nowrap;letter-spacing:-.01em;font-size:.88rem;color:var(--whatsapp);border-color:var(--whatsapp)}
-.item .stepper{height:44px}
-@media (max-width:860px){.shelf{grid-template-columns:minmax(0,1fr);gap:4px;margin-top:var(--space-5)}.shelf h3{font-size:var(--step-2)}.item{flex:0 0 42%;min-width:150px}.item img{height:150px}}
-
 /* proof and ordering facts */
 .proof .lead{display:flex;flex-wrap:wrap;gap:24px 72px;margin:var(--space-4) 0}
 .proof .lead p{margin:0;color:var(--text-muted)}
@@ -454,13 +432,6 @@ const SLIDES = [
   {h:"mustard-oil-coldpress-1-litre", line:"You'll smell it before you taste it."},
   {h:"kathiya-daliya-700-gram", line:"Breakfast, the Bundelkhand way."},
 ].map(x => ({...x, ...vOf[x.h]}));
-/* The day of eating: product ids standing on each shelf. The board takes the wall colour of that ad. */
-const DAY = [
-  {name:"Morning", line:"Breakfast, the Bundelkhand way.", art:"milk", ids:["gold-milk","toned-milk","kathiya-daliya"]},
-  {name:"After lunch", line:"Chill it. Snip it. Sip it.", art:"lassi", ids:["sada-chhachh","namkeen-mattha","lassi","dahi-cup"]},
-  {name:"4 pm", line:"Chai knows the difference.", art:"chana", ids:["chai-milk","roasted-chana","shreekhand"]},
-  {name:"Dinner", line:"Good rotis start here.", art:"ghee", ids:["kathiya-atta","desi-ghee","paneer","mustard-oil"]},
-];
 const INSTAGRAM = [["apramilk","APRA Dairy"],["vedantiorganic","Vedanti Natural"]];
 
 /* A product picture: the real pack on an ingredient background, with the colours of its Canva ad as the second one. */
@@ -553,8 +524,6 @@ function card(g){
     </div></article>`;
 }
 
-const shelfItem = g => { const v = current(g); return `<div class="item"><a href="#p-${v.h}"><img src="images/packs/${v.pack}.webp" alt="" loading="lazy"><span class="edge"></span><span class="n">${esc(g.name)}</span></a><div class="p"><span>${esc(v.size)}</span>${v.ask ? "" : `<b class="num">${priceTxt(g, v)}</b>`}</div><div class="add" data-add="${v.h}">${addControl(v.h)}</div></div>`; };
-
 function listProducts(){
   let list = state.q ? search(state.q) : G.slice();
   if (state.cat !== "all") list = list.filter(g => g.cat === state.cat);
@@ -585,11 +554,6 @@ function viewHome(){
   <section class="cats"><div class="wrap">
     <div class="sechead"><h2>What would you like today?</h2><div class="beltnav"><button data-belt="-1" aria-label="Slide back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button data-belt="1" aria-label="Slide forward"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
     <div class="belt" id="belt">${[0, 1].map(copy => CATS.slice(1).map(c => `<button class="circle" data-cat="${c.id}" data-scroll="1" aria-pressed="${state.cat===c.id}"${copy ? ' tabindex="-1" aria-hidden="true"' : ""}><img src="images/cat/${c.id}.webp" alt=""><span class="n">${c.name}</span></button>`).join("")).join("")}</div>
-  </div></section>
-  <section class="band"><div class="wrap">
-    <h2>A day of eating with APRA</h2>
-    ${DAY.map(d => `<div class="shelf" style="--board:${ART[d.art][0]}"><div class="when"><h3>${d.name}</h3><p>${d.line}</p></div>
-      <div class="board" tabindex="0" role="group" aria-label="${d.name}">${d.ids.map(id => shelfItem(G.find(g => g.id === id))).join("")}</div></div>`).join("")}
   </div></section>
   <section class="shop" id="shop"><div class="wrap">
     <div class="sechead" id="shophead"></div>
