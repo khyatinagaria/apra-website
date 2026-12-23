@@ -58,18 +58,21 @@ Rules
 ## 5. Components
 - **Header:** logo, a wide rounded search bar (always visible, also on phones) and a red cart pill with a count.
 - **Category circles:** round product photos on `--surface`, with the English name and Hindi below.
-- **Product card:** square photo on a category-tinted field, name in Baloo 2, price in bold Nunito Sans, price per litre or kg in small muted text, then a full-width red Add button that turns into a − 2 + stepper.
+- **Product card:** the real pack on a food background with a round button that changes the background, name in Baloo 2, price in bold Nunito Sans, price per litre or kg in small muted text, then a full-width red Add button that turns into a − 2 + stepper.
 - **Hero:** a red band with a white headline, a ghee-yellow button, a big pack shot and a curved bottom edge.
 - **Checkout:** one column on phones, a green "Cash on delivery" card, large 48px inputs and a red Place order button that stays visible.
+- **Brands:** APRA is the parent company. APRA Dairy and Vedanti Natural each have a card and a filter; a product belongs to the brand printed on its pack. Each brand links to its own Instagram.
 - **Trust strip:** farmers count, families served and pasteurisation facts, written as large bold numbers.
 
 ## 6. Imagery
-- Use APRA's real pack shots and lifestyle photos only.
-- Cut-out packs go on tinted fields. Lifestyle photos go full-bleed inside rounded frames.
+- The pack is always APRA's real pack shot, cut out. Its label is never redrawn or generated.
+- Backgrounds behind packs are generated in Canva (Khyati asked for this on 2026-12-23) and show only food, tables and fields. Each product has two: an ingredient close-up and a table scene. They live in `images/bg`, the packs in `images/packs`.
+- The background changes on hover on a computer, with the round button on a card, and with a tap on the picture on a product page.
+- Lifestyle photos go full-bleed inside rounded frames.
 - Never stretch, filter or tint product photos.
 
 ## 7. This site will NEVER
-- Use generic floating blob illustrations, abstract 3D shapes or AI-art farms.
+- Use generic floating blob illustrations, abstract 3D shapes, or generated people, packs or labels.
 - Use purple or blue-to-purple gradients, or any gradient on text.
 - Add drop shadows nobody asked for, or glassmorphism.
 - Copy Amul's polka-dot border, mascot style or any other brand's look.
