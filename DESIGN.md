@@ -139,6 +139,7 @@ Ask in this order and stop at the first yes.
 | Main button | Red fill, 48px high, 8px corners. Says what happens: "Add to cart", not "Buy". |
 | Second button | `--border-strong` outline, no fill. |
 | Product card | Picture, name and price on one row, Hindi name, size, button. No icons, stars or badges apart from the Vedanti Natural or "Coming soon" tag. |
+| Benefits picture | Appears on hover on a computer and on a tap on the product page: white wall, dark band in the ad colour, badges around the pack, one-liner in the band. The layout is Khyati's own shreekhand design. Badges use only APRA's words (`good` and `line` in `catalogue.js`); no medical claims, such as "for diabetes". Under 440px wide, the words sit below the icons so they stay readable. |
 | Size control | Menu on cards, buttons on the product page. Selected is red outline plus `--accent-text`. |
 | Category belt | One sliding row of round posters. It pauses under a mouse, a finger or keyboard focus, and stays still for people who turned motion off. |
 | Poster | One line, one product with its size and price, one Hindi word, one Add to cart button. |
