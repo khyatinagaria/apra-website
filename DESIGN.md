@@ -34,7 +34,7 @@ Light only: Khyati asked for a light background on 2026-11-18. Do not add a dark
 ## 5. Components
 - **Header:** red strip, search, logo in the centre, cart, then the category menu.
 - **Slides:** one ad each: line, product, button, big Hindi word behind the pack.
-- **Category buttons:** the round Canva designs with a gold ring (`images/cat`). Tap to show that group, tap again for everything.
+- **Category buttons:** the round Canva designs with a gold ring (`images/cat`). They glide past in one sliding row, 96px on a computer and 72px on a phone, and wait under a mouse or finger. Tap to show that group, tap again for everything.
 - **Product card:** one card per product with a size menu. The button turns into a − 2 + stepper. A product without a price shows "Price on WhatsApp".
 - **Vedanti Natural** products carry a green tag. There is no separate brands section (removed at Khyati's request on 2026-12-23).
 

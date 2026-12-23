@@ -101,14 +101,18 @@ header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;backgroun
 
 /* category buttons: the round Canva designs */
 .cats{padding-block:44px 12px}
-.circles{display:grid;grid-template-columns:repeat(7,1fr);gap:24px 18px}
-.circle{display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:0;min-width:0}
-.circle img{width:100%;max-width:148px;aspect-ratio:1/1;border-radius:50%;display:block;transition:transform .2s ease-out;outline:3px solid transparent;outline-offset:3px}
+.belt{display:flex;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.belt::-webkit-scrollbar{display:none}
+.circle{flex:0 0 116px;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;padding:0 10px}
+.circle img{width:96px;height:96px;border-radius:50%;display:block;transition:transform .2s ease-out;outline:2px solid transparent;outline-offset:2px}
 .circle:hover img{transform:translateY(-3px)}
 .circle[aria-pressed="true"] img{outline-color:var(--red)}
-.circle .n{font-weight:700;line-height:1.2;text-align:center}
+.circle .n{font-weight:700;font-size:.92rem;line-height:1.2;text-align:center}
 .circle[aria-pressed="true"] .n{color:var(--red)}
-@media (max-width:760px){.cats{padding-block:30px 4px}.circles{grid-template-columns:repeat(4,1fr);gap:16px 10px}.circle{gap:7px}.circle .n{font-size:.86rem}}
+.beltnav{display:flex;gap:8px}
+.beltnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);background:var(--bg);cursor:pointer;display:grid;place-items:center}
+.beltnav button:hover{border-color:var(--fg)}
+@media (max-width:760px){.cats{padding-block:26px 0}.cats .sechead{margin-bottom:10px}.beltnav{display:none}.circle{flex-basis:86px;padding:0 6px;gap:6px}.circle img{width:72px;height:72px}.circle .n{font-size:.82rem}}
 
 /* shop grid */
 .shop{padding-block:44px 64px;scroll-margin-top:120px}
@@ -514,8 +518,8 @@ function viewHome(){
   </div></div>`).join("")}</div>
   <div class="dots" id="dots">${SLIDES.map((x, i) => `<button data-slide="${i}" aria-current="${i === 0}" aria-label="Show ${esc(x.name)}"></button>`).join("")}</div></section>
   <section class="cats"><div class="wrap">
-    <div class="sechead"><h2>What would you like today?</h2></div>
-    <div class="circles">${CATS.slice(1).map(c => `<button class="circle" data-cat="${c.id}" data-scroll="1" aria-pressed="${state.cat===c.id}"><img src="images/cat/${c.id}.webp" alt=""><span class="n">${c.name}</span></button>`).join("")}</div>
+    <div class="sechead"><h2>What would you like today?</h2><div class="beltnav"><button data-belt="-1" aria-label="Slide back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button data-belt="1" aria-label="Slide forward"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+    <div class="belt" id="belt">${[0, 1].map(copy => CATS.slice(1).map(c => `<button class="circle" data-cat="${c.id}" data-scroll="1" aria-pressed="${state.cat===c.id}"${copy ? ' tabindex="-1" aria-hidden="true"' : ""}><img src="images/cat/${c.id}.webp" alt=""><span class="n">${c.name}</span></button>`).join("")).join("")}</div>
   </div></section>
   <section class="shop" id="shop"><div class="wrap">
     <div class="sechead" id="shophead"></div>
@@ -532,7 +536,32 @@ function viewHome(){
   </div></section>`;
   const sl = $("#slides");
   sl.addEventListener("scroll", () => { const n = Math.round(sl.scrollLeft / sl.clientWidth); document.querySelectorAll("[data-slide]").forEach((b, i) => b.setAttribute("aria-current", i === n)); $("#dots").style.setProperty("--dot", ART[SLIDES[n].art][2]); }, {passive: true});
+  startBelt($("#belt"));
   renderShopGrid();
+}
+
+/* The category belt: two copies of the buttons glide past and loop. It waits under a mouse, a finger or keyboard focus. */
+function startBelt(el){
+  const SPEED = 32; // pixels per second
+  const loop = () => el.scrollWidth / 2, still = matchMedia("(prefers-reduced-motion: reduce)");
+  let pos = 0, last = 0, holdUntil = 0, over = false;
+  const hold = ms => { holdUntil = performance.now() + ms; };
+  el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") over = true; });
+  el.addEventListener("pointerleave", () => { over = false; });
+  ["touchstart", "touchmove", "touchend", "wheel"].forEach(n => el.addEventListener(n, () => hold(2500), {passive: true}));
+  document.querySelectorAll("[data-belt]").forEach(b => b.onclick = () => {
+    if (b.dataset.belt < 0 && el.scrollLeft < 348) el.scrollLeft += loop();
+    el.scrollBy({left: 348 * b.dataset.belt, behavior: still.matches ? "auto" : "smooth"}); hold(2500);
+  });
+  const step = now => {
+    if (!el.isConnected) return;
+    const dt = Math.min(now - last, 100); last = now;
+    if (el.scrollLeft >= loop()) el.scrollLeft -= loop();
+    if (over || still.matches || now < holdUntil || el.querySelector(":focus-visible")) pos = el.scrollLeft;
+    else { pos = (Math.abs(pos - el.scrollLeft) > 2 ? el.scrollLeft : pos) + SPEED * dt / 1000; el.scrollLeft = pos; }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 function viewProduct(h){
