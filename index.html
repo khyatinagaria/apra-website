@@ -440,6 +440,7 @@ const CATS = [
   {id:"paneer", name:"Paneer", hi:"पनीर"}, {id:"lassi", name:"Lassi", hi:"लस्सी"}, {id:"chhachh", name:"Chhachh", hi:"छाछ"},
   {id:"shreekhand", name:"Shreekhand", hi:"श्रीखंड"}, {id:"chai", name:"Chai milk", hi:"चाय"}, {id:"peanut", name:"Peanut oil", hi:"मूंगफली"},
   {id:"chana", name:"Roasted chana", hi:"चना"}, {id:"gud", name:"Jaggery", hi:"गुड़"},
+  {id:"ladoo", name:"Mewa ladoo", hi:"लड्डू"}, {id:"besan", name:"Besan", hi:"बेसन"},
   {id:"oil", name:"Oil", hi:"तेल", menuOnly:true},
 ];
 /* Pages that show more than one category */
@@ -509,7 +510,7 @@ const thumb = h => { const x = vOf[h]; return x ? `<span class="thumb" style="${
 const IG_ICON = `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg>`;
 
 const catName = id => (CATS.find(c => c.id === id) || CATS[0]).name;
-const SYN = {curd:"dahi", yogurt:"dahi", yoghurt:"dahi", panner:"paneer", chaach:"chhachh", chhach:"chhachh", chach:"chhachh", chhaachh:"chhachh", matha:"mattha", shrikhand:"shreekhand", gur:"jaggery", gud:"jaggery", channa:"chana", moongfali:"peanut", ghi:"ghee", flour:"atta", wheat:"atta", dalia:"daliya", porridge:"daliya", sarso:"mustard", sarson:"mustard", tea:"chai", doodh:"milk", dudh:"milk", "दूध":"milk", "दही":"dahi", "घी":"ghee", "छाछ":"chhachh", "लस्सी":"lassi", "पनीर":"paneer", "आटा":"atta"};
+const SYN = {curd:"dahi", yogurt:"dahi", yoghurt:"dahi", panner:"paneer", chaach:"chhachh", chhach:"chhachh", chach:"chhachh", chhaachh:"chhachh", matha:"mattha", shrikhand:"shreekhand", gur:"jaggery", gud:"jaggery", channa:"chana", moongfali:"peanut", ghi:"ghee", flour:"atta", wheat:"atta", dalia:"daliya", porridge:"daliya", sarso:"mustard", sarson:"mustard", tea:"chai", doodh:"milk", dudh:"milk", "दूध":"milk", "दही":"dahi", "घी":"ghee", "छाछ":"chhachh", "लस्सी":"lassi", "पनीर":"paneer", "आटा":"atta", laddu:"ladoo", laddoo:"ladoo", ladu:"ladoo", "लड्डू":"ladoo", "बेसन":"besan"};
 const STATES = ["Uttar Pradesh","Madhya Pradesh","Delhi","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Dadra and Nagar Haveli and Daman and Diu","Lakshadweep"];
 
 const inr = n => "₹" + Number(n).toLocaleString("en-IN", {maximumFractionDigits: 2});
