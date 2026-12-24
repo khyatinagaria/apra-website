@@ -21,7 +21,7 @@ window.APRA_CATALOGUE = [
   {id:"desi-ghee", line:"The jar that empties first.", good:DAIRY, name:"Pure Desi Ghee", hi:"शुद्ध देसी घी", cat:"ghee", art:"ghee", brand:"APRA", sizes:[
     {h:"apra-pure-desi-ghee-1-litre", size:"1 litre", pack:"ghee-box", more:["images/packs/ghee-side.webp"]},
     {h:"apra-pure-desi-ghee-500ml", size:"450 ml", pack:"ghee-box", more:["images/packs/ghee-side.webp"]},
-    {h:"apra-pure-desi-ghee-200ml", size:"180 ml", pack:"ghee-200"},
+    {h:"apra-pure-desi-ghee-200ml", size:"180 ml", pack:"ghee-200", more:["images/packs/ghee-200-side.webp"]},
     {h:"apra-pure-desi-ghee-15-kg", size:"15 kg", pack:"ghee-15kg"}]},
   {id:"kathiya-daliya", line:"Breakfast, the Bundelkhand way.", good:[["iron","Rich in","iron"], ["grain","Rich in","fibre"], ["muscle","Rich in","protein"], NO_PRES, NATURAL, HOME], name:"Kathiya Daliya", hi:"कठिया दलिया", cat:"daliya", art:"daliya", brand:"Vedanti Natural",
     more:["images/packs/daliya-back.webp","images/kathiya-daliya-500-gram-new-1.webp","images/kathiya-daliya-500-gram-new-3.webp"], sizes:[
