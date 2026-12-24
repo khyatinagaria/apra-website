@@ -672,7 +672,7 @@ function startBelt(el){
 function viewProduct(h){
   const x = vOf[h];
   if (!x) return viewHome();
-  const {g, v} = x, p = byHandle[h], more = g.more || [];
+  const {g, v} = x, p = byHandle[h], more = v.more || g.more || [];
   chosen[g.id] = h;
   const related = G.filter(y => y !== g).sort((a, b) => (b.cat === g.cat) - (a.cat === g.cat) || (b.brand === g.brand) - (a.brand === g.brand)).slice(0, 4);
   const lines = (p?.description || []).map(plain);
