@@ -234,6 +234,10 @@ select.sort,.size{height:44px;border-radius:var(--radius-control);border:1.5px s
 .about section{margin-top:var(--space-6)}
 .about h2{font-size:var(--step-4);line-height:1.15;margin:0 0 20px}
 .shots{display:flex;flex-wrap:wrap;gap:24px 20px;margin-bottom:28px}
+.about .tale{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center}
+.about .tale p{max-width:62ch;margin:0 0 14px;font-size:1.08rem;line-height:1.75}
+.about .tale .shots{margin:0}
+.about .tale figure{flex-grow:1}
 .about .when{max-width:65ch;margin:-8px 0 20px}
 /* Each picture takes width in proportion to its shape, so a row lines up in height */
 .shots figure{margin:0;min-width:0;flex:var(--r) 1 0}
@@ -243,7 +247,7 @@ select.sort,.size{height:44px;border-radius:var(--radius-control);border:1.5px s
 .zoom::backdrop{background:rgb(0 0 0/.7)}
 .zoom img{display:block;width:100%;height:auto}
 .zoom .shut{display:block;margin:0 0 10px auto;min-height:44px;padding:0 18px;border:1.5px solid var(--text);border-radius:var(--radius-control);background:var(--bg);color:var(--text);font-weight:700;cursor:pointer}
-@media (max-width:760px){.about .intro{grid-template-columns:minmax(0,1fr);gap:24px}.about h2{font-size:var(--step-3)}.shots{flex-direction:column}.shots figure{flex:none}}
+@media (max-width:760px){.about .intro,.about .tale{grid-template-columns:minmax(0,1fr);gap:24px}.about h2{font-size:var(--step-3)}.shots{flex-direction:column}.shots figure{flex:none}}
 
 /* product page */
 .pdp{padding-block:24px 64px}
@@ -939,6 +943,13 @@ function viewAbout(){
       <blockquote><p lang="hi">“हम किसानों के साथ मिलकर काम कर रहे हैं।”</p><cite>Vedanti Nagaria, in Dainik Jagran</cite></blockquote>
     </div>
     <figure><img src="images/about/launch.webp" alt="The District Magistrate of Jhansi unveils Vedanti Natural products beside Vedanti Nagaria" width="842" height="645"><figcaption>The District Magistrate of Jhansi launches Vedanti Natural</figcaption></figure></div>
+    <section class="tale"><div lang="hi">
+      <h2>हमारी कहानी</h2>
+      <p>बुंदेलखंड में 25 साल से दूध उत्पादन के क्षेत्र में प्रथम बार पैकेट दूध तथा दूध के सभी उत्पाद पनीर, श्रीखंड, नमकीन मट्ठा, लस्सी आदि आपके दैनिक खान-पान में उपलब्ध कराने के बाद, और गत वर्षों से सबसे सम्माननीय श्री राम मंदिर, ओरछा में प्रतिदिन समय पर दूध और दही की आपूर्ति के बाद...</p>
+      <p>एक बार फिर APRA परिवार की नई पीढ़ी “वेदांती Natural” बुंदेलखंड के कठिया गेहूं से दलिया, कठिया आटा, कोल्ड प्रेस सरसों तेल एवं शुद्ध प्राकृतिक नारियल तेल, प्राकृतिक गुड़, देसी मूंगफली आदि के साथ आपकी रसोई में और आपके दैनिक जीवन में ज्यादा जगह पाने के लिए तैयार है।</p>
+      <p>सभी उत्पादों को किसान से आप तक लाने में किसी भी तरह के कीटनाशक या प्रिजर्वेटिव का इस्तेमाल नहीं किया जाता है।</p>
+    </div>
+    <div class="shots">${shots([["ad-amar-ujala","Our ad in Amar Ujala, Jhansi, 27 June 2026","Full page Amar Ujala ad for APRA and Vedanti Natural",398,632]])}</div></section>
     <section><h2>In the newspapers</h2><div class="shots">${shots(PRESS)}</div></section>
     <section><h2>UP International Trade Show 2026</h2><p class="when">25 to 29 September 2026, India Expo Centre &amp; Mart, Greater Noida. Organised by the Government of Uttar Pradesh with FIEO and IEML.</p>
       <div class="shots">${shots(UPITS.slice(0, 2))}</div><div class="shots">${shots(UPITS.slice(2))}</div></section>
