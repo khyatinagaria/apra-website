@@ -205,8 +205,8 @@ select.sort,.size{height:44px;border-radius:var(--radius-control);border:1.5px s
 
 /* proof and ordering facts, over APRA's own farmer drawing from the pack */
 .farm{position:relative;isolation:isolate;overflow:hidden}
-.farm::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:50%;right:max(16px,calc((100% - 1280px)/2));width:min(860px,64%);aspect-ratio:1220/740;transform:translateY(-50%);background:url(images/farmer-line.webp) center/contain no-repeat;opacity:.2}
-@media (max-width:760px){.farm::before{width:118%;right:-9%;top:auto;bottom:16px;transform:none;opacity:.14}}
+.farm::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:50%;left:max(16px,calc((100% - 1280px)/2));width:min(860px,64%);aspect-ratio:1220/740;transform:translateY(-50%);background:url(images/farmer-line.webp) center/contain no-repeat;opacity:.2}
+@media (max-width:760px){.farm::before{width:118%;left:-4%;top:auto;bottom:16px;transform:none;opacity:.14}}
 .proof .lead{display:flex;flex-wrap:wrap;gap:24px 72px;margin:var(--space-4) 0}
 .proof .lead p{margin:0;color:var(--text-muted)}
 .proof .lead b{display:block;font-weight:800;font-size:var(--step-5);line-height:1.08;color:var(--text);font-variant-numeric:tabular-nums}
