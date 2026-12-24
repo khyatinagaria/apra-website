@@ -371,7 +371,7 @@ footer.site .copy{grid-column:1/-1;border-top:1px solid var(--border);padding-to
       <button class="cartbtn" id="cartbtn" aria-label="Open cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="lbl">Cart</span><b id="cartcount">0</b></button>
     </div>
   </div>
-  <nav class="nav" aria-label="Main"><div class="wrap"><a href="#shop">All products</a><a href="#c-ghee">Ghee</a><a href="#c-milk">Milk</a><a href="#c-dahi">Dahi</a><a href="#c-paneer">Paneer</a><a href="#c-atta">Atta</a><a href="#c-daliya">Daliya</a><a href="#c-mustard">Mustard oil</a><a href="#c-lassi">Lassi</a></div></nav>
+  <nav class="nav" aria-label="Main"><div class="wrap"><a href="#shop">All products</a><a href="#c-ghee">Ghee</a><a href="#c-milk">Milk</a><a href="#c-dahi">Dahi</a><a href="#c-paneer">Paneer</a><a href="#c-atta">Atta</a><a href="#c-daliya">Daliya</a><a href="#c-oil">Oil</a><a href="#c-lassi">Lassi</a></div></nav>
 </header>
 
 <main id="app"></main>
@@ -435,7 +435,11 @@ const CATS = [
   {id:"paneer", name:"Paneer", hi:"पनीर"}, {id:"lassi", name:"Lassi", hi:"लस्सी"}, {id:"chhachh", name:"Chhachh", hi:"छाछ"},
   {id:"shreekhand", name:"Shreekhand", hi:"श्रीखंड"}, {id:"chai", name:"Chai milk", hi:"चाय"}, {id:"peanut", name:"Peanut oil", hi:"मूंगफली"},
   {id:"chana", name:"Roasted chana", hi:"चना"}, {id:"gud", name:"Jaggery", hi:"गुड़"},
+  {id:"oil", name:"Oil", hi:"तेल", menuOnly:true},
 ];
+/* Pages that show more than one category */
+const GROUPS = {milk:["milk","chai"], oil:["mustard","peanut"]};
+const inCat = (g, id) => (GROUPS[id] || [id]).includes(g.cat);
 /* Colours from the Canva ads: wall, table, Hindi word, text */
 const ART = {
   ghee:["#12382a","#0c2a1f","#e7b53c","#fff6dc"], daliya:["#6b1518","#521013","#e3a33b","#fff6dc"], mustard:["#e9b320","#d79f12","#1d4a2d","#1d4a2d"],
@@ -581,7 +585,7 @@ function card(g){
 
 function listProducts(){
   let list = state.q ? search(state.q) : G.slice();
-  if (state.cat !== "all") list = list.filter(g => g.cat === state.cat);
+  if (state.cat !== "all") list = list.filter(g => inCat(g, state.cat));
   const price = g => byHandle[current(g).h]?.price ?? null;
   if (state.sort !== "featured") list.sort((a, b) => { const x = price(a), y = price(b); return x === null ? (y === null ? 0 : 1) : y === null ? -1 : state.sort === "low" ? x - y : y - x; });
   return list;
@@ -608,7 +612,7 @@ function viewHome(){
   <div class="dots" id="dots">${SLIDES.map((x, i) => `<button data-slide="${i}" aria-current="${i === 0}" aria-label="Show ${esc(x.g.name)}"></button>`).join("")}</div></section>
   <section class="cats"><div class="wrap">
     <div class="sechead"><h2>What would you like today?</h2><div class="beltnav"><button data-belt="-1" aria-label="Slide back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button data-belt="1" aria-label="Slide forward"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
-    <div class="belt" id="belt">${[0, 1].map(copy => CATS.slice(1).map(c => `<button class="circle" data-cat="${c.id}" data-scroll="1" aria-pressed="${state.cat===c.id}"${copy ? ' tabindex="-1" aria-hidden="true"' : ""}><img src="images/cat/${c.id}.webp" alt=""><span class="n">${c.name}</span></button>`).join("")).join("")}</div>
+    <div class="belt" id="belt">${[0, 1].map(copy => CATS.slice(1).filter(c => !c.menuOnly).map(c => `<button class="circle" data-cat="${c.id}" data-scroll="1" aria-pressed="${state.cat===c.id}"${copy ? ' tabindex="-1" aria-hidden="true"' : ""}><img src="images/cat/${c.id}.webp" alt=""><span class="n">${c.name}</span></button>`).join("")).join("")}</div>
   </div></section>
   <section class="shop" id="shop"><div class="wrap">
     <div class="sechead" id="shophead"></div>
