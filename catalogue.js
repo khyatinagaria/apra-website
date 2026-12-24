@@ -64,5 +64,9 @@ window.APRA_CATALOGUE = [
   {id:"roasted-chana", line:"4 pm, sorted.", good:[FARM_FRESH, NATURAL, NO_PRES, HOME], name:"Roasted Chana", hi:"भुना हुआ चना", cat:"chana", art:"chana", brand:"Vedanti Natural", sizes:[{h:"roasted-chana-400-gram", size:"400 g", pack:"chana", ask:true, more:["images/packs/chana-back.webp"]}]},
   {id:"choker-atta", line:"Good rotis start here.", good:[NATURAL, ["grain","Chakki","fresh"], ["check","Premium","quality"], ["food","Choker","atta"]], name:"Ram Raja Choker Atta", hi:"चोकर आटा", cat:"atta", art:"atta", brand:"APRA", sizes:[{h:"choker-atta-25-kg", size:"25 kg", pack:"choker", ask:true}]},
   {id:"jaggery", line:"बुन्देलखण्ड के खेतों से", good:[["leaf","Natural &","unrefined"], FARM_FRESH, NO_PRES, HOME], name:"Jaggery", hi:"गुड़", cat:"gud", art:"gud", brand:"Vedanti Natural", soon:true, sizes:[{h:"jaggery", size:"", pack:"jaggery", ask:true}]},
+  {id:"mewa-ladoo", line:"शुद्ध देसी घी, गुड़ लड्डू", good:[["drop","Pure","desi ghee"], ["food","Made with","jaggery"], ["grain","Made with","kathiya"], ["leaf","Made with","mewa"]], name:"Kathiya Mewa Ladoo", hi:"काठिया मेवा लड्डू", cat:"ladoo", art:"gud", brand:"Vedanti Natural", soon:true,
+    more:["images/packs/ladoo-top.webp","images/packs/ladoo-side.webp"], sizes:[{h:"kathiya-mewa-ladoo", size:"", pack:"ladoo", ask:true}]},
+  {id:"besan", line:"बुन्देलखण्ड के खेतों से", good:[FARM_FRESH, NATURAL, NO_PRES, HOME], name:"Besan", hi:"बेसन", cat:"besan", art:"chana", brand:"Vedanti Natural", soon:true,
+    more:["images/packs/besan-back.webp"], sizes:[{h:"besan", size:"", pack:"besan", ask:true}]},
 ];
 })();
