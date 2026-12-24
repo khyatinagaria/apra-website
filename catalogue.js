@@ -66,7 +66,7 @@ window.APRA_CATALOGUE = [
   {id:"jaggery", line:"बुन्देलखण्ड के खेतों से", good:[["leaf","Natural &","unrefined"], FARM_FRESH, NO_PRES, HOME], name:"Jaggery", hi:"गुड़", cat:"gud", art:"gud", brand:"Vedanti Natural", soon:true, sizes:[{h:"jaggery", size:"", pack:"jaggery", ask:true}]},
   {id:"mewa-ladoo", line:"शुद्ध देसी घी, गुड़ लड्डू", good:[["drop","Pure","desi ghee"], ["food","Made with","jaggery"], ["grain","Made with","kathiya"], ["leaf","Made with","mewa"]], name:"Kathiya Mewa Ladoo", hi:"काठिया मेवा लड्डू", cat:"ladoo", art:"gud", brand:"Vedanti Natural", soon:true,
     more:["images/packs/ladoo-top.webp","images/packs/ladoo-side.webp"], sizes:[{h:"kathiya-mewa-ladoo", size:"", pack:"ladoo", ask:true}]},
-  {id:"besan", line:"बुन्देलखण्ड के खेतों से", good:[FARM_FRESH, NATURAL, NO_PRES, HOME], name:"Besan", hi:"बेसन", cat:"besan", art:"chana", brand:"Vedanti Natural", soon:true,
+  {id:"besan", line:"बुन्देलखण्ड के खेतों से", good:[FARM_FRESH, NATURAL, NO_PRES, HOME], name:"Besan", hi:"बेसन", cat:"besan", art:"besan", brand:"Vedanti Natural", soon:true,
     more:["images/packs/besan-back.webp"], sizes:[{h:"besan", size:"", pack:"besan", ask:true}]},
 ];
 })();
