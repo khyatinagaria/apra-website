@@ -249,6 +249,12 @@ select.sort,.size{height:44px;border-radius:var(--radius-control);border:1.5px s
 .facts div{display:flex;flex-direction:column-reverse}
 .facts dt{color:var(--text-muted)}
 .facts dd{margin:0;font-weight:800;font-size:var(--step-4);line-height:1.1}
+.about .care{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.about .care h3{font-size:var(--step-1);line-height:1.3;margin:0 0 6px}
+.about .care p{max-width:60ch;margin:0 0 18px}
+.about .care .thanks{grid-column:1/-1}
+.about .care .thanks p{max-width:65ch;margin:0}
+.about .care .thanks p:first-child{max-width:none;font-size:var(--step-2);line-height:1.35;font-weight:700;margin:0 0 8px}
 .about .when{max-width:65ch;margin:-8px 0 20px}
 /* Each picture takes width in proportion to its shape, so a row lines up in height */
 .shots figure{margin:0;min-width:0;flex:var(--r) 1 0}
@@ -258,7 +264,7 @@ select.sort,.size{height:44px;border-radius:var(--radius-control);border:1.5px s
 .zoom::backdrop{background:rgb(0 0 0/.7)}
 .zoom img{display:block;width:100%;height:auto}
 .zoom .shut{display:block;margin:0 0 10px auto;min-height:44px;padding:0 18px;border:1.5px solid var(--text);border-radius:var(--radius-control);background:var(--bg);color:var(--text);font-weight:700;cursor:pointer}
-@media (max-width:760px){.about .intro,.about .tale{grid-template-columns:minmax(0,1fr);gap:24px}.about h2{font-size:var(--step-3)}.shots{flex-direction:column}.shots figure{flex:none}}
+@media (max-width:760px){.about .intro,.about .tale,.about .care{grid-template-columns:minmax(0,1fr);gap:24px}.about h2{font-size:var(--step-3)}.shots{flex-direction:column}.shots figure{flex:none}}
 
 /* product page */
 .pdp{padding-block:24px 64px}
@@ -967,6 +973,18 @@ function viewAbout(){
       <p>बुंदेलखंड में 25 साल से दूध उत्पादन के क्षेत्र में प्रथम बार पैकेट दूध तथा दूध के सभी उत्पाद पनीर, श्रीखंड, नमकीन मट्ठा, लस्सी आदि आपके दैनिक खान-पान में उपलब्ध कराने के बाद, और गत वर्षों से सबसे सम्माननीय श्री राम मंदिर, ओरछा में प्रतिदिन समय पर दूध और दही की आपूर्ति के बाद...</p>
       <p>एक बार फिर APRA परिवार की नई पीढ़ी “वेदांती Natural” बुंदेलखंड के कठिया गेहूं से दलिया, कठिया आटा, कोल्ड प्रेस सरसों तेल एवं शुद्ध प्राकृतिक नारियल तेल, प्राकृतिक गुड़, देसी मूंगफली आदि के साथ आपकी रसोई में और आपके दैनिक जीवन में ज्यादा जगह पाने के लिए तैयार है।</p>
       <p>सभी उत्पादों को किसान से आप तक लाने में किसी भी तरह के कीटनाशक या प्रिजर्वेटिव का इस्तेमाल नहीं किया जाता है।</p>
+    </section>
+    <section class="care">
+      <div><h2>What we do for our farmers</h2>
+        <h3>Education and training</h3>
+        <p>We provide educational training to farmers on organic farming, especially our Baruasagar farmers. This step is crucial for us to maintain the quality of our products.</p>
+        <h3>Support for the next generation</h3>
+        <p>We support their children to run their own business or to get good jobs in reputed companies, if they wish.</p></div>
+      <div><h2>Our APRA family</h2>
+        <p>Our company members are provided with all kinds of support in education, health care and overall well-being.</p>
+        <p>We all work together to develop new products, purchase quality produce from farmers and build traditional (Vedic) processing and replicating machines.</p></div>
+      <div class="thanks"><p>We are no one without our farmers and our APRA family.</p>
+        <p>If they were not a part of our support system, we wouldn’t get the chance to serve you with our best quality products.</p></div>
     </section>
     <section><h2>In the newspapers</h2><div class="shots">${shots(PRESS)}</div></section>
     <section><h2>UP International Trade Show 2026</h2><p class="when">25 to 29 September 2026, India Expo Centre &amp; Mart, Greater Noida. Organised by the Government of Uttar Pradesh with FIEO and IEML.</p>
