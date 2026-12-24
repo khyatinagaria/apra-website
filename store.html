@@ -234,6 +234,7 @@ select.sort,.size{height:44px;border-radius:var(--radius-control);border:1.5px s
 .about section{margin-top:var(--space-6)}
 .about h2{font-size:var(--step-4);line-height:1.15;margin:0 0 20px}
 .shots{display:flex;flex-wrap:wrap;gap:24px 20px;margin-bottom:28px}
+.about .when{max-width:65ch;margin:-8px 0 20px}
 /* Each picture takes width in proportion to its shape, so a row lines up in height */
 .shots figure{margin:0;min-width:0;flex:var(--r) 1 0}
 .shots button{display:block;width:100%;padding:0;border:1px solid var(--border);border-radius:var(--radius-control);overflow:hidden;background:var(--bg);cursor:zoom-in}
@@ -915,9 +916,18 @@ const PRESS = [["press-amar-ujala","Amar Ujala, Jhansi, 10 August 2025","Amar Uj
   ["press-mauranipur","The Srijan exhibition in Mauranipur","Newspaper cutting: women crowd the Srijan exhibition in Mauranipur despite heavy rain",551,570]];
 const EVENTS = [["msme","The Commissioner at our stall, MSME exhibition, Lemon Tree","The Commissioner reads a leaflet at the Vedanti Natural stall",684,812],
   ["teej","Dainik Jagran honours Vedanti Nagaria on Hariyali Teej","Vedanti Nagaria holding an award at the Prayas event",554,605],
-  ["gift","At the launch in Jhansi","Vedanti Nagaria hands over a basket of Vedanti Natural products",523,343],
+  ["gift","At the launch in Jhansi","A basket of Vedanti Natural products is handed over",523,343],
   ["rise","At the RISE incubation centre, Jhansi","A meeting at the RISE incubation centre",522,356],
   ["stall","Our products on show","Visitors at a table of Vedanti Natural products",443,345]];
+const UPITS = [["upits-stall","The Vedanti Natural stall","Three people at the Vedanti Natural stall, with oils, ghee, atta and daliya on the tables",1263,1093],
+  ["upits-meeting","Meeting visitors","A team member shakes hands with a visitor across a table with two bottles of oil",943,706],
+  ["upits-mou-1","With an export memorandum of understanding","A team member and a visitor hold up a memorandum of understanding",963,719],
+  ["upits-mou-2","A second export memorandum","A team member and a visitor hold up a memorandum of understanding",815,619],
+  ["upits-vietnam","Beside the Vietnam partner country banner","A team member and a visitor with our products beside the Vietnam partner country banner",444,595]];
+const ARTDAY = [["art-group","At our stall in the park","Six people in front of the Vedanti Natural stall, some holding products",831,593],
+  ["art-winner","A young artist with a drawing","Four people at the stall, one holding up a colourful drawing",460,638],
+  ["art-gift","Handing over a gift","A pack of Vedanti Natural is handed over at the stall",489,767],
+  ["art-stall","Our stall","The Vedanti Natural stall under the trees",541,640]];
 const shots = list => list.map(([f, cap, alt, w, h]) => `<figure style="--r:${(w / h).toFixed(3)}"><button data-act="zoom" data-img-src="images/about/${f}.webp" aria-label="Enlarge: ${esc(cap)}"><img src="images/about/${f}.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy"></button><figcaption>${esc(cap)}</figcaption></figure>`).join("");
 function viewAbout(){
   $("#app").innerHTML = `<div class="wrap about">
@@ -930,6 +940,10 @@ function viewAbout(){
     </div>
     <figure><img src="images/about/launch.webp" alt="The District Magistrate of Jhansi unveils Vedanti Natural products beside Vedanti Nagaria" width="842" height="645"><figcaption>The District Magistrate of Jhansi launches Vedanti Natural</figcaption></figure></div>
     <section><h2>In the newspapers</h2><div class="shots">${shots(PRESS)}</div></section>
+    <section><h2>UP International Trade Show 2026</h2><p class="when">25 to 29 September 2026, India Expo Centre &amp; Mart, Greater Noida. Organised by the Government of Uttar Pradesh with FIEO and IEML.</p>
+      <div class="shots">${shots(UPITS.slice(0, 2))}</div><div class="shots">${shots(UPITS.slice(2))}</div></section>
+    <section><h2>Art competition 2026</h2><p class="when">Rani Lakshmi Bai Park. More than 200 people took part. The top 10 won hampers of our products, and everyone went home with a gift.</p>
+      <div class="shots">${shots(ARTDAY)}</div></section>
     <section><h2>Out and about</h2><div class="shots">${shots(EVENTS.slice(0, 3))}</div><div class="shots">${shots(EVENTS.slice(3))}</div></section>
     <p><a class="btn red" href="#shop">See all products</a></p>
   </div>
