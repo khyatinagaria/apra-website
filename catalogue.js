@@ -9,7 +9,7 @@
    Every line comes from APRA: its Canva files, the words printed on the pack, or the product text on apraworld.com.
    Icons are named in ICONS in index.html. */
 const NATURAL = ["leaf","100% natural","and pure"], NO_PRES = ["pure","No added","preservatives"], NO_COLOUR = ["colour","No artificial","colours"],
-  NO_FLAVOUR = ["flavour","No artificial","flavouring"], FARMERS = ["farmers","1000+","farmers"], HOME = ["field","From","Bundelkhand"],
+  NO_FLAVOUR = ["flavour","No artificial","flavouring"], FARMERS = ["farmers","2000+","farmers"], HOME = ["field","From","Bundelkhand"],
   FARM_FRESH = ["grain","Farm","fresh"], NO_PEST = ["bug","No","pesticides"];
 const DAIRY = [NATURAL, NO_PRES, NO_COLOUR, NO_FLAVOUR, FARMERS, HOME];
 const MILK = [["hot","Heated to 72°C","for 15 seconds"], ["cold","Quickly chilled","to 4°C"], NATURAL, FARMERS, ["milk","50+ milk","booths"], HOME];
