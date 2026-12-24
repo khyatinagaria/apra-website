@@ -25,5 +25,6 @@ Delivery is free and there is no PIN-code restriction: every product can be orde
 - **A product marked "Price on WhatsApp":** add it to `products.js` with its price, using the same handle, and delete `ask:true` in `catalogue.js`.
 - **New pack photo:** save a 760 × 760 transparent picture as `images/packs/<name>.webp` and put the name in `catalogue.js`.
 - **Slides, category buttons and colours:** `SLIDES`, `CATS` and `ART` near the top of the script in `index.html`.
+- **Pages with more than one category:** `GROUPS` in `index.html`. Milk also shows chai milk; Oil shows mustard and peanut oil.
 
 Then re-upload the folder, or merge to `main` on GitHub.
