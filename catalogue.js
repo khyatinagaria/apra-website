@@ -22,7 +22,7 @@ window.APRA_CATALOGUE = [
     {h:"apra-pure-desi-ghee-1-litre", size:"1 litre", pack:"ghee-box", more:["images/packs/ghee-side.webp"]},
     {h:"apra-pure-desi-ghee-500ml", size:"450 ml", pack:"ghee-box", more:["images/packs/ghee-side.webp"]},
     {h:"apra-pure-desi-ghee-200ml", size:"180 ml", pack:"ghee-200", more:["images/packs/ghee-200-side.webp"]},
-    {h:"apra-pure-desi-ghee-15-kg", size:"15 kg", pack:"ghee-15kg"}]},
+    {h:"apra-pure-desi-ghee-15-kg", size:"15 kg", pack:"ghee-15kg", more:["images/packs/ghee-15kg-side-1.webp","images/packs/ghee-15kg-side-2.webp"]}]},
   {id:"kathiya-daliya", line:"Breakfast, the Bundelkhand way.", good:[["iron","Rich in","iron"], ["grain","Rich in","fibre"], ["muscle","Rich in","protein"], NO_PRES, NATURAL, HOME], name:"Kathiya Daliya", hi:"कठिया दलिया", cat:"daliya", art:"daliya", brand:"Vedanti Natural",
     more:["images/packs/daliya-back.webp","images/kathiya-daliya-500-gram-new-1.webp","images/kathiya-daliya-500-gram-new-3.webp"], sizes:[
     {h:"kathiya-daliya-700-gram", size:"700 g jar", pack:"daliya-700"},
