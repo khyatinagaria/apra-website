@@ -220,6 +220,30 @@ select.sort,.size{height:44px;border-radius:var(--radius-control);border:1.5px s
 .plain dd{margin:0}
 @media (max-width:760px){.plain{grid-template-columns:minmax(0,1fr);gap:16px}.plain dl div{grid-template-columns:92px 1fr}}
 
+/* about us */
+.about{padding-block:40px var(--space-7)}
+.about .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.about .intro figure{margin:0}
+.about figcaption{margin-top:8px;color:var(--text-muted);font-size:.95rem}
+.about .intro img{display:block;width:100%;height:auto;border-radius:var(--radius-card)}
+.about h1{font-size:clamp(2.2rem,5vw,var(--step-6));line-height:1.08;margin:0 0 20px}
+.about .intro p{max-width:60ch;margin:0 0 14px}
+.about blockquote{margin:24px 0 0}
+.about blockquote p{font-size:var(--step-2);line-height:1.4;margin:0 0 4px;font-weight:700}
+.about cite{font-style:normal;color:var(--text-muted)}
+.about section{margin-top:var(--space-6)}
+.about h2{font-size:var(--step-4);line-height:1.15;margin:0 0 20px}
+.shots{display:flex;flex-wrap:wrap;gap:24px 20px;margin-bottom:28px}
+/* Each picture takes width in proportion to its shape, so a row lines up in height */
+.shots figure{margin:0;min-width:0;flex:var(--r) 1 0}
+.shots button{display:block;width:100%;padding:0;border:1px solid var(--border);border-radius:var(--radius-control);overflow:hidden;background:var(--bg);cursor:zoom-in}
+.shots img{display:block;width:100%;height:auto}
+.zoom{max-width:min(96vw,1000px);max-height:94vh;padding:12px;border:0;border-radius:var(--radius-card);background:var(--bg);overflow:auto}
+.zoom::backdrop{background:rgb(0 0 0/.7)}
+.zoom img{display:block;width:100%;height:auto}
+.zoom .shut{display:block;margin:0 0 10px auto;min-height:44px;padding:0 18px;border:1.5px solid var(--text);border-radius:var(--radius-control);background:var(--bg);color:var(--text);font-weight:700;cursor:pointer}
+@media (max-width:760px){.about .intro{grid-template-columns:minmax(0,1fr);gap:24px}.about h2{font-size:var(--step-3)}.shots{flex-direction:column}.shots figure{flex:none}}
+
 /* product page */
 .pdp{padding-block:24px 64px}
 .crumbs{font-size:.92rem;color:var(--text-muted);margin-bottom:18px}
@@ -374,7 +398,7 @@ footer.site .copy{grid-column:1/-1;border-top:1px solid var(--border);padding-to
       <button class="cartbtn" id="cartbtn" aria-label="Open cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="lbl">Cart</span><b id="cartcount">0</b></button>
     </div>
   </div>
-  <nav class="nav" aria-label="Main"><div class="wrap"><a href="#shop">All products</a><a href="#c-ghee">Ghee</a><a href="#c-milk">Milk</a><a href="#c-dahi">Dahi</a><a href="#c-paneer">Paneer</a><a href="#c-atta">Atta</a><a href="#c-daliya">Daliya</a><a href="#c-oil">Oil</a><a href="#c-lassi">Lassi</a></div></nav>
+  <nav class="nav" aria-label="Main"><div class="wrap"><a href="#shop">All products</a><a href="#c-ghee">Ghee</a><a href="#c-milk">Milk</a><a href="#c-dahi">Dahi</a><a href="#c-paneer">Paneer</a><a href="#c-atta">Atta</a><a href="#c-daliya">Daliya</a><a href="#c-oil">Oil</a><a href="#c-lassi">Lassi</a><a href="#about">About us</a></div></nav>
 </header>
 
 <main id="app"></main>
@@ -384,6 +408,7 @@ footer.site .copy{grid-column:1/-1;border-top:1px solid var(--border);padding-to
     <div>
       <div class="flogo"><img src="images/logo.webp" alt="APRA"></div>
       <p>The first dairy of the Bundelkhand region. Milk from 1000+ trusted farmers, delivered to 2,40,000 families.</p>
+      <p><a href="#about">About us</a></p>
     </div>
     <div>
       <h3>Shop</h3>
@@ -882,6 +907,35 @@ const dbP = claudeP.then(c => c ? c.use("db") : null).catch(() => null);
 const userP = claudeP.then(c => c ? c.use("user") : null).catch(() => null);
 userP.then(async u => { if (u && await u.canEdit()) $("#adminlink").hidden = false; });
 
+/* ---- about us ---- */
+/* Cut from APRA's own banner: [file, caption, description, width, height] */
+const PRESS = [["press-amar-ujala","Amar Ujala, Jhansi, 10 August 2025","Amar Ujala cutting: Vedanti left corporate life and started an organic food startup",811,875],
+  ["press-jagran-story","Dainik Jagran","Dainik Jagran cutting: left a job, now makes Kathiya wheat daliya and gives work to others",393,842],
+  ["press-jagran-haat","Dainik Jagran, on startups at Urban Haat, Jhansi","Dainik Jagran cutting: startups will be able to sell from 10 shops at Urban Haat",882,811],
+  ["press-mauranipur","The Srijan exhibition in Mauranipur","Newspaper cutting: women crowd the Srijan exhibition in Mauranipur despite heavy rain",551,570]];
+const EVENTS = [["msme","The Commissioner at our stall, MSME exhibition, Lemon Tree","The Commissioner reads a leaflet at the Vedanti Natural stall",684,812],
+  ["teej","Dainik Jagran honours Vedanti Nagaria on Hariyali Teej","Vedanti Nagaria holding an award at the Prayas event",554,605],
+  ["gift","At the launch in Jhansi","Vedanti Nagaria hands over a basket of Vedanti Natural products",523,343],
+  ["rise","At the RISE incubation centre, Jhansi","A meeting at the RISE incubation centre",522,356],
+  ["stall","Our products on show","Visitors at a table of Vedanti Natural products",443,345]];
+const shots = list => list.map(([f, cap, alt, w, h]) => `<figure style="--r:${(w / h).toFixed(3)}"><button data-act="zoom" data-img-src="images/about/${f}.webp" aria-label="Enlarge: ${esc(cap)}"><img src="images/about/${f}.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy"></button><figcaption>${esc(cap)}</figcaption></figure>`).join("");
+function viewAbout(){
+  $("#app").innerHTML = `<div class="wrap about">
+    <div class="intro"><div>
+      <h1>About us</h1>
+      <p>APRA is the first dairy of the Bundelkhand region. Milk from 1000+ trusted farmers reaches 2,40,000 families.</p>
+      <p>Vedanti Natural is our food range, started by Vedanti Nagaria. After a BBA she took a corporate job in Mumbai, then left it and came home to Jhansi. Her father already ran APRA, but she wanted to build something of her own.</p>
+      <p>She began with daliya made from Kathiya wheat, then added cold pressed mustard oil. She works with farmers, and women are part of the team.</p>
+      <blockquote><p lang="hi">“हम किसानों के साथ मिलकर काम कर रहे हैं।”</p><cite>Vedanti Nagaria, in Dainik Jagran</cite></blockquote>
+    </div>
+    <figure><img src="images/about/launch.webp" alt="The District Magistrate of Jhansi unveils Vedanti Natural products beside Vedanti Nagaria" width="842" height="645"><figcaption>The District Magistrate of Jhansi launches Vedanti Natural</figcaption></figure></div>
+    <section><h2>In the newspapers</h2><div class="shots">${shots(PRESS)}</div></section>
+    <section><h2>Out and about</h2><div class="shots">${shots(EVENTS.slice(0, 3))}</div><div class="shots">${shots(EVENTS.slice(3))}</div></section>
+    <p><a class="btn red" href="#shop">See all products</a></p>
+  </div>
+  <dialog class="zoom" id="zoom" onclick="if(event.target===this)this.close()"><form method="dialog"><button class="shut">Close</button></form><img alt=""></dialog>`;
+}
+
 /* ---- router ---- */
 function route(){
   const h = location.hash.slice(1);
@@ -890,6 +944,7 @@ function route(){
   else if (h === "checkout") viewCheckout();
   else if (h === "done") viewDone();
   else if (h === "orders") viewOrders();
+  else if (h === "about") viewAbout();
   else {
     if (h === "shop") { state.cat = "all"; state.q = ""; $("#q").value = ""; }
     if (h.startsWith("c-")) { state.cat = CATS.some(c => c.id === h.slice(2)) ? h.slice(2) : "all"; state.q = ""; $("#q").value = ""; }
@@ -912,6 +967,7 @@ document.addEventListener("click", e => {
     case "inc": setQty(h, (cart[h]||0) + 1); break;
     case "dec": setQty(h, (cart[h]||0) - 1); break;
     case "rm": setQty(h, 0); break;
+    case "zoom": { const d = $("#zoom"), i = d.querySelector("img"); i.src = t.dataset.imgSrc; i.alt = t.querySelector("img").alt; d.showModal(); break; }
     case "close": closeDrawer(); if (t.dataset.go) location.hash = t.dataset.go; break;
     case "swap": {
       const box = t.closest(".phw,.main"), st = box.querySelector(".stage"), on = st.classList.toggle("alt");
