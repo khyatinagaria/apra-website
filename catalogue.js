@@ -14,7 +14,8 @@ const NATURAL = ["leaf","100% natural","and pure"], NO_PRES = ["pure","No added"
 const DAIRY = [NATURAL, NO_PRES, NO_COLOUR, NO_FLAVOUR, FARMERS, HOME];
 const MILK = [["hot","Heated to 72°C","for 15 seconds"], ["cold","Quickly chilled","to 4°C"], NATURAL, FARMERS, ["milk","50+ milk","booths"], HOME];
 window.APRA_CATALOGUE = [
-  {id:"bilona-ghee", line:"The jar that empties first.", good:DAIRY, name:"A2 Bilona Cow Ghee", hi:"ए2 बिलोना गाय का घी", cat:"ghee", art:"ghee", brand:"Vedanti Natural", sizes:[
+  {id:"bilona-ghee", line:"The jar that empties first.", good:DAIRY, name:"A2 Bilona Cow Ghee", hi:"ए2 बिलोना गाय का घी", cat:"ghee", art:"ghee", brand:"Vedanti Natural", 
+    more:["images/packs/bilona-spoon.webp"], sizes:[
     {h:"apra-bilona-method-cow-ghee-1-litre", size:"1 litre", pack:"bilona"},
     {h:"apra-bilona-method-cow-ghee-500ml", size:"500 ml", pack:"bilona"},
     {h:"apra-bilona-method-cow-ghee-4-5-kg", size:"4.5 kg", pack:"bilona-5l"}]},
