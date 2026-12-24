@@ -952,6 +952,10 @@ const ARTDAY = [["art-group","At our stall in the park","Six people in front of 
   ["art-gift","Handing over a gift","A pack of Vedanti Natural is handed over at the stall",489,767],
   ["art-stall","Our stall","The Vedanti Natural stall under the trees",541,640]];
 const shots = list => list.map(([f, cap, alt, w, h]) => `<figure style="--r:${(w / h).toFixed(3)}"><button data-act="zoom" data-img-src="images/about/${f}.webp" aria-label="Enlarge: ${esc(cap)}"><img src="images/about/${f}.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy"></button><figcaption>${esc(cap)}</figcaption></figure>`).join("");
+const PLANT = [
+  ["lab","Our lab testing facility","A lab worker in a coat, mask and hair net tests milk samples on a machine",760,1151],
+  ["dispenser","The APRA milk dispenser that works in Jhansi","Electric three wheeler with an APRA milk tank and product pictures on its side",1200,674],
+  ["milk-pour","Pouring milk into the pan","Two workers in hair nets pour milk into a large steel pan",1200,697]];
 function viewAbout(){
   $("#app").innerHTML = `<div class="wrap about">
     <h1>About us</h1>
@@ -989,6 +993,7 @@ function viewAbout(){
       <div class="thanks"><p>We are no one without our farmers and our APRA family.</p>
         <p>If they were not a part of our support system, we wouldn’t get the chance to serve you with our best quality products.</p></div>
     </section>
+    <section><h2>Our lab and milk dispenser</h2><div class="shots">${shots(PLANT)}</div></section>
     <section><h2>In the newspapers</h2><div class="shots">${shots(PRESS)}</div></section>
     <section><h2>UP International Trade Show 2026</h2><p class="when">25 to 29 September 2026, India Expo Centre &amp; Mart, Greater Noida. Organised by the Government of Uttar Pradesh with FIEO and IEML.</p>
       <div class="shots">${shots(UPITS.slice(0, 2))}</div><div class="shots">${shots(UPITS.slice(2))}</div></section>
