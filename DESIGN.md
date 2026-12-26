@@ -118,7 +118,7 @@ Base unit 8px, with 4px for joining an icon to its word.
 - Inside a group: 8 or 16. Between groups: 24 or 40. Between sections: 64 on phones, 104 on computers.
 - The space above a heading is at least twice the space below it.
 - Vary section height. Three sections in a row must not share the same height and layout.
-- Page width 1280px, side margins 14px on phones and 20px above that. Posters run edge to edge.
+- Content runs the full width of the screen, with side margins of 14px on phones and 3% of the screen width (at least 20px) above that. Product cards go 5 across from 1600px wide. Posters run edge to edge.
 - Every tap target is at least 44px.
 
 ## 5. Borders or whitespace
@@ -145,12 +145,19 @@ Ask in this order and stop at the first yes.
 | Poster | One line, one product with its size and price, one Hindi word, one Add to cart button. |
 | Proof block | One fact, its source, and a document or photo when there is one. Mono for numbers copied from a document. |
 | Inputs | 48px, label above, error in words under the field. |
+| Enquire now | Outlined button under Add to cart on every product page. Opens a form (quantity, name, mobile, message) that sends the enquiry to APRA on WhatsApp. |
 | Footer | `--surface` with normal text and one 1px line. |
 
 Focus is always visible: 3px outline in `--text`, 2px away from the control.
 
 ## 7. Motion
-150 to 250ms, ease-out, for hover, background change and cart count. Only the category belt moves by itself. Nothing moves under `prefers-reduced-motion`.
+150 to 250ms for hover, background change and cart count. Entrances and presses use `--ease-out` (`cubic-bezier(0.23,1,0.32,1)`).
+
+- **Press:** every button scales to 0.97 while held (steppers 0.9), so a tap answers the moment the finger lands.
+- **Hover** only under `(hover: hover) and (pointer: fine)`, so it never sticks after a tap on a phone.
+- **Home entrance, once per visit** (added 2026-12-25 at Khyati's request): the headline rises first, the pack follows at 120ms, the price line at 200ms, the buttons at 250ms; the Hindi word only fades. The first two rows of product cards rise once when the grid first scrolls into view. Never on sorting, filtering or search.
+- **Enquiry form:** a centred dialog on computers (220ms in, 160ms out), a sheet from the bottom on phones (380ms in, 240ms out).
+- Apart from these, only the category belt moves by itself. Nothing moves under `prefers-reduced-motion`.
 
 ## 8. Never
 - A claim, number, review or photo of a person that APRA has not supplied.
